@@ -277,6 +277,12 @@ app.post("/api/auth/register", async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
+    if (!["Contractor", "Supplier"].includes(role)) {
+      return res.status(403).json({
+        success: false,
+        message: "Invalid account type.",
+      });
+    }
 
     const insertQuery = `
       INSERT INTO users (
