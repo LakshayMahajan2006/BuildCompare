@@ -11,6 +11,19 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+app.use((req, res, next) => {
+  if (
+    process.env.DEMO_READ_ONLY === "true" &&
+    !["GET", "HEAD", "OPTIONS"].includes(req.method)
+  ) {
+    return res.status(403).json({
+      success: false,
+      message: "This is a read-only demonstration.",
+    });
+  }
+
+  next();
+});
 
 app.get("/", (req, res) => {
   res.json({
@@ -223,6 +236,12 @@ app.post("/api/auth/register", async (req, res) => {
     password,
     role = "Contractor",
   } = req.body;
+  if (!["Contractor", "Supplier"].includes(role)) {
+    return res.status(403).json({
+      success: false,
+      message: "Invalid account role.",
+    });
+  }
 
   if (!name || !email || !password) {
     return res.status(400).json({
