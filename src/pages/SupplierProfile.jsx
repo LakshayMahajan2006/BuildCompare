@@ -29,10 +29,10 @@ function SupplierProfile() {
       try {
         const [supplierResponse, materialsResponse, listingsResponse] =
           await Promise.all([
-            fetch("http://localhost:5000/api/suppliers"),
-            fetch("http://localhost:5000/api/materials"),
+            fetch("https://buildcompare-backend.onrender.com/api/suppliers"),
+            fetch("https://buildcompare-backend.onrender.com/api/materials"),
             fetch(
-              `http://localhost:5000/api/supplier-listings/${id}`
+              `https://buildcompare-backend.onrender.com/api/supplier-listings/${id}`
             ),
           ]);
 

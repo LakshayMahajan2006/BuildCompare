@@ -2,7 +2,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:5000";
+const API = "https://buildcompare-backend.onrender.com";
 
 function Inquiry() {
   const { id } = useParams();

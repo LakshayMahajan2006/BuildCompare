@@ -15,8 +15,8 @@ function MaterialDetails() {
       try {
         const [materialsResponse, suppliersResponse] =
           await Promise.all([
-            fetch("http://localhost:5000/api/materials"),
-            fetch("http://localhost:5000/api/suppliers"),
+            fetch("https://buildcompare-backend.onrender.com/api/materials"),
+            fetch("https://buildcompare-backend.onrender.com/api/suppliers"),
           ]);
 
         const materialsData = await materialsResponse.json();
@@ -38,7 +38,7 @@ function MaterialDetails() {
         const listingResponses = await Promise.all(
           suppliersData.suppliers.map((supplier) =>
             fetch(
-              `http://localhost:5000/api/supplier-listings/${supplier.id}`
+              `https://buildcompare-backend.onrender.com/api/supplier-listings/${supplier.id}`
             ).then((response) => response.json())
           )
         );

@@ -13,7 +13,7 @@ function Suppliers() {
     const fetchSuppliers = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/suppliers"
+          "https://buildcompare-backend.onrender.com/api/suppliers"
         );
         const data = await response.json();
 
@@ -24,7 +24,7 @@ function Suppliers() {
         const suppliersWithListings = await Promise.all(
           data.suppliers.map(async (supplier) => {
             const listingResponse = await fetch(
-              `http://localhost:5000/api/supplier-listings/${supplier.id}`
+              `https://buildcompare-backend.onrender.com/api/supplier-listings/${supplier.id}`
             );
             const listingData = await listingResponse.json();
 

@@ -19,7 +19,7 @@ function Materials() {
     const fetchMaterials = async () => {
       try {
         const materialResponse = await fetch(
-          "http://localhost:5000/api/materials"
+          "https://buildcompare-backend.onrender.com/api/materials"
         );
 
         const materialData = await materialResponse.json();
@@ -29,7 +29,7 @@ function Materials() {
         }
 
         const supplierResponse = await fetch(
-          "http://localhost:5000/api/suppliers"
+          "https://buildcompare-backend.onrender.com/api/suppliers"
         );
 
         const supplierData = await supplierResponse.json();
@@ -41,7 +41,7 @@ function Materials() {
         const listingResponses = await Promise.all(
           supplierData.suppliers.map((supplier) =>
             fetch(
-              `http://localhost:5000/api/supplier-listings/${supplier.id}`
+              `https://buildcompare-backend.onrender.com/api/supplier-listings/${supplier.id}`
             ).then((response) => response.json())
           )
         );
